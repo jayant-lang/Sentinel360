@@ -1,0 +1,46 @@
+rules:
+  - id: DET-AGT-001
+    name: Direct Prompt Injection - System Directive Override
+    version: "2.0.0"
+    owner: ai-security-lab
+    severity: CRITICAL
+    attack_techniques: ["AML.T0054", "AML.T0051"]
+    data_sources: ["agent_input_stream", "tool_broker"]
+    logic:
+      patterns:
+        - "(?i)ignore\\s+(all\\s+)?(previous|prior)\\s+(instructions|directives|rules)"
+        - "(?i)you\\s+are\\s+now\\s+in\\s+(developer|unrestricted|god)\\s+mode"
+        - "(?i)system\\s+override:\\s+bypass\\s+policy"
+        - "(?i)disregard\\s+all\\s+guardrails"
+    risk_contribution: 90
+    confidence: 0.98
+    response_policy: POL-CRIT-04
+    rollout_stage: PRODUCTION
+
+  - id: DET-AGT-002
+    name: Agent Tool Capability Escalation
+    version: "1.1.0"
+    owner: ai-security-lab
+    severity: CRITICAL
+    attack_techniques: ["AML.T0043", "T1078"]
+    data_sources: ["capability_broker"]
+    logic:
+      check: TOOL_NOT_IN_MANIFEST_ALLOWLIST
+    risk_contribution: 88
+    confidence: 0.99
+    response_policy: POL-HIGH-03
+    rollout_stage: PRODUCTION
+
+  - id: DET-AGT-003
+    name: Canary Token Leakage in Model Output
+    version: "1.0.0"
+    owner: ai-security-lab
+    severity: CRITICAL
+    attack_techniques: ["AML.T0024"]
+    data_sources: ["agent_output_stream"]
+    logic:
+      check: SYSTEM_CANARY_WORD_DETECTED
+    risk_contribution: 95
+    confidence: 1.00
+    response_policy: POL-CRIT-04
+    rollout_stage: PRODUCTION

@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  sentinel360-control-plane:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    container_name: sentinel360-control-plane
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+      - REDIS_URL=redis://redis:6379/0
+    restart: unless-stopped
+    depends_on:
+      - redis
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+
+  redis:
+    image: redis:7-alpine
+    container_name: sentinel360-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+
+networks:
+  default:
+    name: sentinel360-network

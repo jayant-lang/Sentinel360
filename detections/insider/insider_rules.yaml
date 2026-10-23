@@ -1,0 +1,34 @@
+rules:
+  - id: DET-INS-001
+    name: Rare Edge Critical Database Access
+    version: "1.0.0"
+    owner: sec-ops
+    severity: HIGH
+    attack_techniques: ["T1078.004", "T1005"]
+    data_sources: ["graph_engine", "db_audit"]
+    logic:
+      target_type: "database"
+      classification: "CRITICAL"
+      historical_edge_frequency_days_30: 0
+    risk_contribution: 78
+    confidence: 0.91
+    response_policy: POL-HIGH-03
+    rollout_stage: PRODUCTION
+
+  - id: DET-INS-002
+    name: Composite Insider Exfiltration Attack Chain
+    version: "1.5.0"
+    owner: sec-ops
+    severity: CRITICAL
+    attack_techniques: ["T1078", "T1567", "T1005"]
+    data_sources: ["ueba", "graph_engine", "api_gateway"]
+    logic:
+      chain_stages:
+        - "NEW_DEVICE_OR_IP_LOGIN"
+        - "RARE_DATABASE_ACCESS"
+        - "UNUSUAL_QUERY_OR_LARGE_EXPORT"
+      max_chain_window_minutes: 30
+    risk_contribution: 92
+    confidence: 0.96
+    response_policy: POL-CRIT-04
+    rollout_stage: PRODUCTION

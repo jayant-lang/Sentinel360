@@ -1,0 +1,29 @@
+rules:
+  - id: DET-EDP-001
+    name: Suspicious Process Spawning Shell
+    version: "1.0.0"
+    owner: endpoint-team
+    severity: HIGH
+    attack_techniques: ["T1059.001", "T1059.003"]
+    data_sources: ["endpoint_process_telemetry"]
+    logic:
+      parent_process_names: ["node.exe", "python.exe", "w3wp.exe", "java.exe"]
+      child_process_names: ["cmd.exe", "powershell.exe", "bash", "sh"]
+    risk_contribution: 82
+    confidence: 0.94
+    response_policy: POL-HIGH-03
+    rollout_stage: PRODUCTION
+
+  - id: DET-EDP-002
+    name: Sensitive Credential Path Access
+    version: "1.0.0"
+    owner: endpoint-team
+    severity: HIGH
+    attack_techniques: ["T1555.003", "T1003.001"]
+    data_sources: ["endpoint_file_telemetry"]
+    logic:
+      path_regex: "(\\.aws/credentials|id_rsa|\\.ssh/id_ed25519|config/master\\.key)"
+    risk_contribution: 85
+    confidence: 0.95
+    response_policy: POL-CRIT-04
+    rollout_stage: PRODUCTION

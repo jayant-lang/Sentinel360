@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sentinel360CanonicalEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "timestamp",
+    "tenant_id",
+    "event_type",
+    "actor_identity",
+    "actor_type",
+    "action",
+    "target_resource",
+    "resource_classification",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "tenant_id": { "type": "string" },
+    "event_type": { "type": "string" },
+    "actor_identity": { "type": "string" },
+    "actor_type": {
+      "type": "string",
+      "enum": ["human", "service_account", "workload", "agent", "system"]
+    },
+    "source": { "type": ["string", "object", "null"] },
+    "device_id": { "type": ["string", "null"] },
+    "session_id": { "type": ["string", "null"] },
+    "application": { "type": ["string", "null"] },
+    "api": { "type": ["string", "null"] },
+    "action": { "type": "string" },
+    "target_resource": { "type": "string" },
+    "resource_classification": {
+      "type": "string",
+      "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED", "CRITICAL"]
+    },
+    "authentication_context": { "type": ["object", "null"] },
+    "network_context": { "type": ["object", "null"] },
+    "agent_context": { "type": ["object", "null"] },
+    "tool_context": { "type": ["object", "null"] },
+    "evidence": { "type": ["object", "array", "null"] },
+    "correlation_id": { "type": ["string", "null"] },
+    "trace_id": { "type": ["string", "null"] },
+    "risk_signals": { "type": ["array", "null"] },
+    "provenance": { "type": ["string", "null"] },
+    "schema_version": { "type": "string", "default": "2.0" }
+  }
+}

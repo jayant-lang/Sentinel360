@@ -1,0 +1,46 @@
+rules:
+  - id: DET-API-001
+    name: Administrative Endpoint Enumeration
+    version: "1.0.0"
+    owner: sec-eng-team
+    severity: HIGH
+    attack_techniques: ["T1087.004", "T1595.002"]
+    data_sources: ["api_gateway_access_logs"]
+    logic:
+      match_path_prefix: "/api/v1/admin"
+      time_window_seconds: 30
+      min_distinct_404_or_403: 5
+    risk_contribution: 65
+    confidence: 0.92
+    response_policy: POL-HIGH-03
+    rollout_stage: PRODUCTION
+
+  - id: DET-API-002
+    name: Privilege Escalation API Sequence
+    version: "1.2.0"
+    owner: detection-eng
+    severity: CRITICAL
+    attack_techniques: ["T1068", "T1078"]
+    data_sources: ["api_gateway", "session_tracker"]
+    logic:
+      suspicious_sequence: ["LOGIN", "ADMIN", "USERS", "EXPORT"]
+      time_window_seconds: 60
+    risk_contribution: 85
+    confidence: 0.95
+    response_policy: POL-CRIT-04
+    rollout_stage: PRODUCTION
+
+  - id: DET-API-003
+    name: Anomalous High-Volume Record Export
+    version: "1.0.0"
+    owner: sec-eng-team
+    severity: HIGH
+    attack_techniques: ["T1567.002"]
+    data_sources: ["api_gateway", "dlp"]
+    logic:
+      min_records_exported: 10000
+      resource_classification_in: ["CONFIDENTIAL", "RESTRICTED", "CRITICAL"]
+    risk_contribution: 75
+    confidence: 0.88
+    response_policy: POL-HIGH-03
+    rollout_stage: PRODUCTION

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sentinel360AgentCapability",
+  "type": "object",
+  "required": [
+    "agent_id",
+    "agent_version",
+    "identity",
+    "allowed_tools",
+    "allowed_resources",
+    "allowed_actions",
+    "max_risk",
+    "network_policy",
+    "data_classification_scope",
+    "max_runtime",
+    "token_budget",
+    "rate_limits",
+    "approval_requirements",
+    "audit_level"
+  ],
+  "properties": {
+    "agent_id": { "type": "string" },
+    "agent_version": { "type": "string" },
+    "identity": { "type": "string" },
+    "allowed_tools": { "type": "array", "items": { "type": "string" } },
+    "allowed_resources": { "type": "array", "items": { "type": "string" } },
+    "allowed_actions": { "type": "array", "items": { "type": "string" } },
+    "max_risk": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "network_policy": {
+      "type": "string",
+      "enum": ["NO_EGRESS", "INTERNAL_ONLY", "RESTRICTED_ALLOWLIST", "UNRESTRICTED"]
+    },
+    "data_classification_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED", "CRITICAL"]
+      }
+    },
+    "max_runtime": { "type": "integer" },
+    "token_budget": { "type": "integer" },
+    "rate_limits": { "type": "object" },
+    "approval_requirements": { "type": "array", "items": { "type": "string" } },
+    "audit_level": { "type": "string", "enum": ["BASIC", "VERBOSE", "FULL_PAYLOAD"] },
+    "expiry": { "type": ["string", "null"] }
+  }
+}

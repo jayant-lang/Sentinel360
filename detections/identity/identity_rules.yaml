@@ -1,0 +1,30 @@
+rules:
+  - id: DET-IDN-001
+    name: Impossible Travel Velocity
+    version: "1.1.0"
+    owner: identity-team
+    severity: HIGH
+    attack_techniques: ["T1078"]
+    data_sources: ["idp_authentication_logs"]
+    logic:
+      velocity_kmh_threshold: 800
+      max_window_hours: 3
+    risk_contribution: 75
+    confidence: 0.90
+    response_policy: POL-HIGH-03
+    rollout_stage: PRODUCTION
+
+  - id: DET-IDN-002
+    name: Rapid Authentication Failure Burst
+    version: "1.0.0"
+    owner: identity-team
+    severity: MEDIUM
+    attack_techniques: ["T1110.001", "T1110.003"]
+    data_sources: ["idp_authentication_logs"]
+    logic:
+      failure_count: 5
+      window_seconds: 60
+    risk_contribution: 55
+    confidence: 0.85
+    response_policy: POL-MOD-02
+    rollout_stage: PRODUCTION
